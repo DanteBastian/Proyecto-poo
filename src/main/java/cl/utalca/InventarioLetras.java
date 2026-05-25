@@ -138,9 +138,35 @@ public class InventarioLetras {
     }
 
     public InventarioLetras amplifies(int n) {
+        InventarioLetras nuevoInventario = new InventarioLetras("");
         for (int i = 0; i < 26; i++) {
-            this.conteo[i] = this.conteo[i] * n;
+            char letra = (char) ('a' + i);
+            int multiplicacion = this.conteo[i] * n;
+            nuevoInventario.set(letra, multiplicacion);
         }
-        return this;
+        return nuevoInventario;
+    }
+
+    public InventarioLetras add(InventarioLetras otro) {
+        InventarioLetras nuevoInventario = new InventarioLetras("");
+        for (int i = 0; i < 26; i++) {
+            char letra = (char) ('a' + i);
+            int suma = this.conteo[i] + otro.conteo[i];
+            nuevoInventario.set(letra, suma);
+        }
+        return nuevoInventario;
+    }
+
+    public InventarioLetras subtract(InventarioLetras otro) {
+        InventarioLetras nuevoInventario = new InventarioLetras("");
+        for (int i = 0; i < 26; i++) {
+            int resta = this.conteo[i] - otro.conteo[i];
+            if (resta < 0) {
+                return null;
+            }
+            char letra = (char) ('a' + i);
+            nuevoInventario.set(letra, resta);
+        }
+        return nuevoInventario;
     }
 }
